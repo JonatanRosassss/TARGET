@@ -67,7 +67,7 @@ function setMarker(lat, lng, label) {
     if (marker) map.removeLayer(marker);
     const icon = L.divIcon({ className: 'ctu-marker', html: '<div class="ping"></div>', iconSize: [14, 14] });
     marker = L.marker([lat, lng], { icon }).addTo(map).bindPopup(label).openPopup();
-    map.flyTo([lat, lng], 11, { duration: 1.6 });
+    map.flyTo([lat, lng], 15, { duration: 1.6 });
 }
 
 function log(msg, type) {
@@ -142,6 +142,8 @@ function buildLinksHTML(host) {
 
 /* ---------------------- FLUJO PRINCIPAL ---------------------- */
 
+
+
 async function rastrear() {
     const input = document.getElementById('target-search-input');
     const rawUrl = input.value.trim();
@@ -190,6 +192,7 @@ async function rastrear() {
         if (typeof window.closeGlobe === 'function') window.closeGlobe();
     }
 }
+
 
 
 /* ---------------------- RENDERIZADO DE PANELES ---------------------- */
@@ -270,6 +273,8 @@ function resetPanels(host) {
     document.getElementById('shot-img').style.display = 'none';
     const shotPanel = document.getElementById('panel-shot');
     if (shotPanel) shotPanel.classList.add('receiving');
+    const shotWrap = document.getElementById('shot-wrap');
+    if(shotWrap) shotWrap.classList.remove('active-glow');
 
     document.getElementById('meta-content').innerHTML = `<div class="loading-line blink">EXTRAYENDO METADATOS DE ${esc(host)}...</div>`;
     document.getElementById('metrics-container').style.display = 'none';
@@ -283,20 +288,22 @@ function loadScreenshot(url) {
     const panel = document.getElementById('panel-shot');
     const src = 'https://image.thum.io/get/width/1280/crop/900/noanimate/' + url;
 
+    const wrap = document.getElementById('shot-wrap');
     img.onload = () => {
         img.style.display = 'block';
         status.textContent = 'CAPTURA INTERCEPTADA // ' + new Date().toLocaleTimeString();
         status.style.color = 'var(--ctu-green)';
         if (panel) panel.classList.remove('receiving');
+        if(wrap) wrap.classList.add('active-glow');
         if (window.sfxPanelDone) window.sfxPanelDone();
     };
     img.onerror = () => {
         status.textContent = 'SEÑAL VISUAL BLOQUEADA // OBJETIVO PROTEGIDO';
         status.style.color = 'var(--ctu-red)';
         if (panel) panel.classList.remove('receiving');
-        if (window.sfxBeep) window.sfxBeep();
-    };
-    img.src = src;
+         if (window.sfxBeep) window.sfxBeep();
+     };
+     img.src = src;
 }
 
 async function fetchMeta(url) {
