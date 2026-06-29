@@ -1,0 +1,3 @@
+Cambios hechos en esta version:
+Se agrego la informacion faltante(respecto a paneles): 
+Metricas, Tecnologias e Imagenes. Esta sera la ultima entrega de version con aportes basados en disenio, apartir de ahora se hara codigo JS para juntarse con el backend.
